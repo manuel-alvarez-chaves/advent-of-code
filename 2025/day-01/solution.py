@@ -24,7 +24,7 @@ L82
 # Fill these in as you go: example answers from the puzzle text,
 # real answers once the site accepts them (keeps refactors honest).
 EXAMPLE_1, EXAMPLE_2 = 3, 6
-ANSWER_1, ANSWER_2 = 1066, None  # part 2 attempts so far: 6216, 6223
+ANSWER_1, ANSWER_2 = 1066, 6223
 
 
 def parse(text: str) -> list[tuple[str, int]]:
@@ -46,9 +46,11 @@ def part2(data) -> int:
     counter = 0
     position = 50
     for direction, steps in data:
-        position += steps if direction == "R" else -steps
-        turns, position = divmod(position, 100)
-        counter += abs(turns)
+        for _ in range(steps):
+            position += 1 if direction == "R" else -1
+            _, position = divmod(position, 100)
+            if position == 0:
+                counter += 1
     return counter
 
 
