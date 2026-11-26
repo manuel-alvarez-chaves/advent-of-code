@@ -1,4 +1,15 @@
-example = """##########
+"""Advent of Code 2024 - Day 15: https://adventofcode.com/2024/day/15
+
+Run:   uv run day-15/solution.py
+Test:  uv run pytest day-15
+"""
+
+from pathlib import Path
+
+INPUT = Path(__file__).parent / "input.txt"
+
+EXAMPLE = """\
+##########
 #..O..O.O#
 #......O.#
 #.OO..O.O#
@@ -18,17 +29,14 @@ vvv<<^>^v^^><<>>><>^<<><^vv^^<>vvv<>><^^v>^>vv<>v<<<<v<^v>^<^^>>>^<v<v
 >^>>^v>vv>^<<^v<>><<><<v<<v><>v<^vv<<<>^^v^>^^>>><<^v>>v^v><^^>>^<>vv^
 <><^^>^^^<><vvvvv^v<v<<>^v<v>v<<^><<><<><<<^^<<<^<<>><<><^^^>^^<>^>v<>
 ^^>vv<^v^v<vv>^<><v<^v>^^^>>>^^vvv^>vvv<>>>^<^>>>>>^<<^v>^vvv<>^<><<v>
-v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^"""
+v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^
+"""
 
-def read_input(text: str):
-    werehouse, moves = text.split("\n\n")
-    grid = {}
-    for idx, line in enumerate(werehouse.splitlines()):
-        for idy, i in enumerate(line):
-            grid[(idx, idy)] = i
-    moves = moves.splitlines()
-    moves = "".join(moves)
-    return grid, moves
+# Fill these in as you go: example answers from the puzzle text,
+# real answers once the site accepts them (keeps refactors honest).
+EXAMPLE_1, EXAMPLE_2 = 10092, None
+ANSWER_1, ANSWER_2 = None, None
+
 
 def draw_grid(grid: dict) -> None:
     width, height = tuple(max(x) for x in zip(*grid.keys()))
@@ -38,18 +46,19 @@ def draw_grid(grid: dict) -> None:
         print()
     return None
 
+
 def move_robot(grid, move):
     pos = next(k for k, v in grid.items() if v == "@")
     moves = {"<": (0, -1), ">": (0, 1), "^": (-1, 0), "v": (1, 0)}
     move = moves[move]
 
     next_pos = (pos[0] + move[0], pos[1] + move[1])
-    
+
     # .
     if grid[next_pos] == ".":
         grid[next_pos] = "@"
         grid[pos] = "."
-    
+
     # O
     elif grid[next_pos] == "O":
         next_points = [pos, next_pos]
@@ -76,6 +85,7 @@ def move_robot(grid, move):
                         grid[behind] = "O"
     return grid
 
+
 def augment_grid(grid) -> dict:
     width, height = tuple(max(x) for x in zip(*grid.keys()))
     new_grid = {}
@@ -100,25 +110,74 @@ def augment_grid(grid) -> dict:
                     new_grid[(x, count + y + 1)] = "."
                     count += 1
     return new_grid
-    
+
+
 def calc_coordinate(grid):
     res = 0
     for k, v in grid.items():
         if v == "O":
             res += k[0] * 100 + k[1]
     return res
-if __name__ == "__main__":
-    # Read input
-    data = open("day-15/input.txt").read().strip()
-    grid, moves = read_input(example)
 
-    # Part 1
+
+def parse(text: str) -> tuple[dict, str]:
+    werehouse, moves = text.strip().split("\n\n")
+    grid = {}
+    for idx, line in enumerate(werehouse.splitlines()):
+        for idy, i in enumerate(line):
+            grid[(idx, idy)] = i
+    moves = "".join(moves.splitlines())
+    return grid, moves
+
+
+def part1(data) -> int:
+    grid, moves = data
+    grid = dict(grid)
     for move in moves:
         grid = move_robot(grid, move)
-    res = calc_coordinate(grid)
-    # print(f"Part 1: {res}")
+    return calc_coordinate(grid)
 
-    # Part 2
-    grid, moves = read_input(example)
-    new_grid = augment_grid(grid)
-    draw_grid(new_grid)
+
+def part2(data) -> int:
+    # Work in progress: augment_grid() widens the warehouse, but pushing
+    # the wide boxes isn't implemented yet.
+    # grid, moves = data
+    # draw_grid(augment_grid(grid))
+    raise NotImplementedError
+
+
+# --- Tests -------------------------------------------------------------------
+
+
+def _check(expected, fn, source: str | Path):
+    import pytest
+
+    if expected is None:
+        pytest.skip("expected answer not filled in yet")
+    if isinstance(source, Path):
+        if not source.exists():
+            pytest.skip(f"{source.name} not downloaded")
+        source = source.read_text()
+    assert fn(parse(source)) == expected
+
+
+def test_part1_example():
+    _check(EXAMPLE_1, part1, EXAMPLE)
+
+
+def test_part2_example():
+    _check(EXAMPLE_2, part2, EXAMPLE)
+
+
+def test_part1_input():
+    _check(ANSWER_1, part1, INPUT)
+
+
+def test_part2_input():
+    _check(ANSWER_2, part2, INPUT)
+
+
+if __name__ == "__main__":
+    data = parse(INPUT.read_text())
+    print(f"Part 1: {part1(data)}")
+    print(f"Part 2: {part2(data)}")
