@@ -1,3 +1,12 @@
+# Puzzle inputs (the AoC author asks that they not be shared)
 input.txt
 input1.txt
 input2.txt
+
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
