@@ -14,8 +14,8 @@ EXAMPLE = """\
 
 # Fill these in as you go: example answers from the puzzle text,
 # real answers once the site accepts them (keeps refactors honest).
-EXAMPLE_1, EXAMPLE_2 = 1928, None
-ANSWER_1, ANSWER_2 = None, None
+EXAMPLE_1, EXAMPLE_2 = 1928, 2858
+ANSWER_1, ANSWER_2 = 6349606724455, None
 
 
 def parse(text: str) -> list:
@@ -31,32 +31,63 @@ def parse(text: str) -> list:
     return parsed
 
 
-def get_checksum(disk):
-    return sum(i * x for i, x in enumerate(disk) if x != ".")
-
-
-def defrag(parsed: list) -> list:
-    pos_left = 0
-    pos_right = len(parsed) - 1
-
-    while True:
-        while parsed[pos_left] != ".":
-            pos_left += 1
-        while parsed[pos_right] == ".":
-            pos_right -= 1
-        if pos_left >= pos_right:
-            break
-
-        parsed[pos_left], parsed[pos_right] = parsed[pos_right], parsed[pos_left]
-    return parsed
+def checksum(data: list[str]) -> int:
+    total = 0
+    for idx, i in enumerate(data):
+        if i != ".":
+            total += idx * i
+    return total
 
 
 def part1(data) -> int:
-    return get_checksum(defrag(data.copy()))
+    l_idx, r_idx = 0, len(data) - 1
+    while r_idx >= l_idx:
+        if data[r_idx] != ".":
+            char = data[r_idx]
+            data[r_idx] = "."
+            while l_idx < r_idx and data[l_idx] != ".":
+                l_idx += 1
+            if l_idx < r_idx:
+                data[l_idx] = char
+        r_idx -= 1
+    data[r_idx + 1] = char
+    return checksum(data)
 
 
 def part2(data) -> int:
-    raise NotImplementedError  # "i gave up"
+    moved = set()
+    r_idx = len(data) - 1
+
+    while r_idx > 0:
+        if data[r_idx] != ".":
+            val = data[r_idx]
+            block_size = 0
+            while r_idx >= 0 and data[r_idx] == val:
+                block_size += 1
+                r_idx -= 1
+
+            block_start = r_idx + 1
+
+            if val in moved:
+                continue
+            moved.add(val)
+
+            l_idx = 0
+            free_start = None
+            while l_idx + block_size <= block_start:
+                if all(data[i] == "." for i in range(l_idx, l_idx + block_size)):
+                    free_start = l_idx
+                    break
+                l_idx += 1
+
+            if free_start is not None:
+                for i in range(block_size):
+                    data[free_start + i] = val
+                    data[block_start + i] = "."
+        else:
+            r_idx -= 1
+
+    return checksum(data)
 
 
 # --- Tests -------------------------------------------------------------------
@@ -92,5 +123,5 @@ def test_part2_input():
 
 if __name__ == "__main__":
     data = parse(INPUT.read_text())
-    print(f"Part 1: {part1(data)}")
-    print(f"Part 2: {part2(data)}")
+    print(f"Part 1: {part1(data.copy())}")
+    print(f"Part 2: {part2(data.copy())}")
