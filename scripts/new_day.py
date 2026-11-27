@@ -92,9 +92,13 @@ def fetch_input(year: int, day: int, day_dir: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("year", type=int)
-    parser.add_argument("day", type=int, choices=range(1, 26), metavar="day")
+    parser.add_argument("day", type=int)
     parser.add_argument("--no-fetch", action="store_true", help="skip input download")
     args = parser.parse_args()
+
+    last_day = 12 if args.year >= 2025 else 25  # AoC went to 12 days in 2025
+    if not 1 <= args.day <= last_day:
+        parser.error(f"day must be 1-{last_day} for {args.year}")
 
     day_dir = ROOT / str(args.year) / f"day-{args.day:02d}"
     scaffold(args.year, args.day, day_dir)
