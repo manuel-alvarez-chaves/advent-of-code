@@ -26,7 +26,7 @@ EXAMPLE = """\
 # Fill these in as you go: example answers from the puzzle text,
 # real answers once the site accepts them (keeps refactors honest).
 EXAMPLE_1, EXAMPLE_2 = 3749, 11387
-ANSWER_1, ANSWER_2 = None, None
+ANSWER_1, ANSWER_2 = 1153997401072, 97902809384118
 
 
 def parse(text: str) -> list[tuple[int, list[int]]]:

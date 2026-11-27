@@ -21,7 +21,7 @@ xmul(2,4)&mul[3,7]!^don't()_mul(5,5)+mul(32,64](mul(11,8)undo()?mul(8,5))
 # Fill these in as you go: example answers from the puzzle text,
 # real answers once the site accepts them (keeps refactors honest).
 EXAMPLE_1, EXAMPLE_2 = 161, 48
-ANSWER_1, ANSWER_2 = None, None
+ANSWER_1, ANSWER_2 = 175015740, 112272912
 
 
 def parse(text: str) -> str:

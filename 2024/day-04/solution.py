@@ -26,10 +26,12 @@ MXMXAXMASX
 # Fill these in as you go: example answers from the puzzle text,
 # real answers once the site accepts them (keeps refactors honest).
 EXAMPLE_1, EXAMPLE_2 = 18, 9
-ANSWER_1, ANSWER_2 = None, None
+ANSWER_1, ANSWER_2 = 2378, 1796
 
 
-def available_movements(arr: np.array, pos: tuple[np.array], offset: int) -> tuple[bool]:
+def available_movements(
+    arr: np.array, pos: tuple[np.array], offset: int
+) -> tuple[bool]:
     n, m = arr.shape
     x, y = pos
     up, down, left, right = False, False, False, False
@@ -120,8 +122,12 @@ def part2(arr) -> int:
 
             # Cross
             cross = (
-                arr[x - 1, y - 1] + arr[x, y] + arr[x + 1, y + 1]
-                + arr[x + 1, y - 1] + arr[x, y] + arr[x - 1, y + 1]
+                arr[x - 1, y - 1]
+                + arr[x, y]
+                + arr[x + 1, y + 1]
+                + arr[x + 1, y - 1]
+                + arr[x, y]
+                + arr[x - 1, y + 1]
             )
             if cross in patterns:
                 count += 1

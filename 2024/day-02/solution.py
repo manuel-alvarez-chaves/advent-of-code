@@ -22,7 +22,7 @@ EXAMPLE = """\
 # Fill these in as you go: example answers from the puzzle text,
 # real answers once the site accepts them (keeps refactors honest).
 EXAMPLE_1, EXAMPLE_2 = 2, 4
-ANSWER_1, ANSWER_2 = None, None
+ANSWER_1, ANSWER_2 = 379, 430
 
 
 def analyze_report(report: np.array) -> bool:
@@ -41,7 +41,10 @@ def analyze_report(report: np.array) -> bool:
 
 
 def parse(text: str) -> list[np.ndarray]:
-    return [np.array([int(i) for i in row.split()], dtype=int) for row in text.strip().splitlines()]
+    return [
+        np.array([int(i) for i in row.split()], dtype=int)
+        for row in text.strip().splitlines()
+    ]
 
 
 def part1(data) -> int:

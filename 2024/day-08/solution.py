@@ -28,7 +28,7 @@ EXAMPLE = """\
 # Fill these in as you go: example answers from the puzzle text,
 # real answers once the site accepts them (keeps refactors honest).
 EXAMPLE_1, EXAMPLE_2 = 14, 34
-ANSWER_1, ANSWER_2 = None, None
+ANSWER_1, ANSWER_2 = 320, 1157
 
 
 def find_antinodes(grid: np.ndarray, harmonics: bool = False) -> np.ndarray:

@@ -22,7 +22,7 @@ EXAMPLE = """\
 # Fill these in as you go: example answers from the puzzle text,
 # real answers once the site accepts them (keeps refactors honest).
 EXAMPLE_1, EXAMPLE_2 = 11, 31
-ANSWER_1, ANSWER_2 = None, None
+ANSWER_1, ANSWER_2 = 1660292, 22776016
 
 
 def parse(text: str) -> tuple[np.ndarray, np.ndarray]:
