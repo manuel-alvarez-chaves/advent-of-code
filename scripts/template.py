@@ -62,5 +62,5 @@ def test_part2_input():
 
 if __name__ == "__main__":
     data = parse(INPUT.read_text())
-    print(f"Part 1: {part1(data)}")
-    print(f"Part 2: {part2(data)}")
+    print(f"Part 1: {part1(data.copy())}")
+    print(f"Part 2: {part2(data.copy())}")
