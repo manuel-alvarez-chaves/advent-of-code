@@ -22,7 +22,7 @@ EXAMPLE = """\
 # Fill these in as you go: example answers from the puzzle text,
 # real answers once the site accepts them (keeps refactors honest).
 EXAMPLE_1, EXAMPLE_2 = 36, 81
-ANSWER_1, ANSWER_2 = None, None
+ANSWER_1, ANSWER_2 = 694, 1497
 
 steps = [(0, 1), (1, 0), (0, -1), (-1, 0)]
 
