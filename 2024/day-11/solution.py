@@ -15,8 +15,8 @@ EXAMPLE = """\
 
 # Fill these in as you go: example answers from the puzzle text,
 # real answers once the site accepts them (keeps refactors honest).
-EXAMPLE_1, EXAMPLE_2 = None, None
-ANSWER_1, ANSWER_2 = None, None
+EXAMPLE_1, EXAMPLE_2 = 55312, None
+ANSWER_1, ANSWER_2 = 220722, 261952051690787
 
 
 @cache
@@ -25,12 +25,14 @@ def count_stones(stone: int, num_blinks: int):
         return 1
     if stone == 0:
         return count_stones(1, num_blinks - 1)
-    if len(str(stone)) % 2 is True:
-        return count_stones(2024 * stone, num_blinks - 1)
-    stone = str(stone)
-    middle = len(stone) // 2
-    first, second = (stone[:middle], stone[middle:])
-    return count_stones(first, num_blinks - 1) + count_stones(second, num_blinks - 1)
+
+    digits = str(stone)
+    if len(digits) % 2 == 0:
+        mid = len(digits) // 2
+        left = int(digits[:mid])
+        right = int(digits[mid:])
+        return count_stones(left, num_blinks - 1) + count_stones(right, num_blinks - 1)
+    return count_stones(stone * 2024, num_blinks - 1)
 
 
 def parse(text: str) -> list[int]:
