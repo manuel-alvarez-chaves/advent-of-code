@@ -1,0 +1,14 @@
+[project]
+name = "aoc-2026"
+version = "0.1.0"
+description = "My solutions to 'Advent of Code 2026'"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+# Tests live inside each day's solution.py, so every day stays one file.
+python_files = ["solution.py"]
+addopts = "--import-mode=importlib -q"
