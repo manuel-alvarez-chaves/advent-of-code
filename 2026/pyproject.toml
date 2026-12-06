@@ -3,7 +3,9 @@ name = "aoc-2026"
 version = "0.1.0"
 description = "My solutions to 'Advent of Code 2026'"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "networkx>=3.7",
+]
 
 [dependency-groups]
 dev = ["pytest>=8"]
